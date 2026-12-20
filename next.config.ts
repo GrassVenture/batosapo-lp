@@ -32,6 +32,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // 開発中に画面の左下へ出る Next.js のマーク（N）を消す。エラーの表示は残る。本番にはもともと出ない。
+  devIndicators: false,
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

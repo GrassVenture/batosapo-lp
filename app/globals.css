@@ -24,3 +24,166 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* ここから下は LP の演出。 */
+
+body {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, Arial, sans-serif;
+}
+
+/* WebGL の背景が描かれるまで見える下地。シェーダーと同じ配色にして、切り替わりを目立たせない。 */
+.wave-fallback {
+  background-color: #0a1440;
+  background-image:
+    radial-gradient(120% 60% at 0% 0%, #b4ef03 0%, #b4ef03 26%, transparent 27%),
+    linear-gradient(to top, #3a44fb 0%, #3a44fb 11%, transparent 12%),
+    linear-gradient(to bottom, #080f2a, #0b184a);
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+/* 最初に表示されるときの、下から浮き上がる動き。--delay で順番にずらす。 */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise-in {
+  animation: rise-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--delay, 0s);
+}
+
+/* ロゴは白一色なので、ライムの上に重なっても読めるよう影を敷く。 */
+.logo-shadow {
+  filter: drop-shadow(0 6px 24px rgba(6, 12, 40, 0.55));
+}
+
+/* ボタン。押せることが伝わるよう、重ねると少し浮き、光が横切る。 */
+.btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:hover::after {
+  transform: translateX(120%);
+  transition: transform 0.7s ease;
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:focus-visible {
+  outline: 3px solid #d8ff62;
+  outline-offset: 3px;
+}
+
+.btn-primary {
+  background-image: linear-gradient(135deg, #4b54ff 0%, #2563eb 100%);
+  box-shadow:
+    0 12px 32px -10px rgba(58, 68, 251, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.btn-primary:hover {
+  box-shadow:
+    0 18px 40px -10px rgba(58, 68, 251, 1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.btn-light {
+  box-shadow: 0 10px 28px -12px rgba(6, 12, 40, 0.7);
+}
+
+.btn-light:hover {
+  box-shadow: 0 16px 36px -12px rgba(6, 12, 40, 0.8);
+}
+
+/* お店の声を載せる、すりガラスの板。 */
+.glass-card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 30px 60px -30px rgba(3, 8, 32, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.photo-frame img {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.photo-frame:hover img {
+  transform: scale(1.05);
+}
+
+/* スクロールに連動する演出。対応していないブラウザでは、動きのない元の見た目のまま表示される。 */
+@supports (animation-timeline: view()) {
+  /* 画面に入ってくるときに浮き上がる。 */
+  .reveal {
+    animation: rise-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+
+  /* ヘッダーは、スクロールし始めたらすりガラスの帯になる。 */
+  @keyframes header-solid {
+    to {
+      background-color: rgba(8, 15, 48, 0.62);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+  }
+
+  .site-header {
+    animation: header-solid linear both;
+    animation-timeline: scroll();
+    animation-range: 0px 160px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in,
+  .reveal,
+  .site-header {
+    animation: none;
+  }
+
+  .btn,
+  .btn::after,
+  .photo-frame img {
+    transition: none;
+  }
+
+  .btn:hover,
+  .photo-frame:hover img {
+    transform: none;
+  }
+}

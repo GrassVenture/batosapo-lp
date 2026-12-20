@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { MdDownload, MdEmail, MdMenuBook } from 'react-icons/md';
+import WaveBackground from './components/WaveBackground';
 
 // 導入実績の店舗データ。
 // photos があれば店舗写真、photos が無く logo があればロゴ画像、どちらも無ければ仮プレースホルダーを表示する。
@@ -29,14 +30,17 @@ const stores: { name: string; logo?: string; photos?: { src: string; alt: string
 
 export default function Home() {
   return (
-    <div className="min-h-screen relative overflow-hidden" style={{ backgroundImage: 'url(/images/background.svg)', backgroundSize: 'cover', backgroundPosition: 'center top', backgroundRepeat: 'no-repeat', backgroundColor: '#1e2a78' }}>
+    <div className="min-h-screen relative overflow-hidden" style={{ backgroundColor: '#0a1440' }}>
+      {/* 背景。WebGL で波を描く。中身はこの上に重ねる。 */}
+      <WaveBackground />
+
       {/* ヘッダー / ナビゲーション */}
-      <header className="fixed top-0 left-0 right-0 bg-transparent z-50">
+      <header className="site-header fixed top-0 left-0 right-0 bg-transparent z-50">
         <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
           <div className="flex items-center">
-            <Image src="/images/logo.svg" alt="Logo" width={136} height={32} className="h-8 w-auto" />
+            <Image src="/images/logo.svg" alt="Logo" width={136} height={32} className="logo-shadow h-8 w-auto" />
           </div>
-          <a href="mailto:batosapo.info@gmail.com" className="bg-white text-gray-900 px-6 py-2 rounded-full text-base font-semibold border-2 border-gray-300 hover:border-gray-400 transition inline-flex items-center gap-2">
+          <a href="mailto:batosapo.info@gmail.com" className="btn btn-light bg-white text-gray-900 px-6 py-2 rounded-full text-base font-semibold border-2 border-gray-300 hover:border-gray-400 inline-flex items-center gap-2">
             <MdEmail className="text-xl" />
             お問い合わせ
           </a>
@@ -44,24 +48,27 @@ export default function Home() {
       </header>
 
       {/* ヒーローセクション */}
-      <section className="flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-32 pb-20">
+      <section className="relative z-10 flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-32 pb-20">
         <div className="max-w-7xl mx-auto text-center">
-          <div className="mb-10 flex justify-center">
-            <Image src="/images/logo.svg" alt="Logo" width={545} height={129} className="w-full max-w-2xl h-auto" priority />
+          <div className="rise-in mb-10 flex justify-center">
+            <Image src="/images/logo.svg" alt="Logo" width={545} height={129} className="logo-shadow w-full max-w-2xl h-auto" priority />
           </div>
-          <p className="text-xl text-white mb-10 max-w-2xl mx-auto">
-            スイスドロー形式の大会運営をもっと手軽に
+          <p className="rise-in text-xl text-white mb-10 max-w-2xl mx-auto tracking-wide" style={{ '--delay': '0.15s', textShadow: '0 2px 16px rgba(6, 12, 40, 0.6)' } as React.CSSProperties}>
+            {/* 狭い画面で言葉の途中で折り返さないよう、区切りごとにまとめる。 */}
+            <span className="inline-block">スイスドロー形式の</span>
+            <span className="inline-block">大会運営を</span>
+            <span className="inline-block">もっと手軽に</span>
           </p>
-          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 justify-center">
-            <a href="/documents/brochure.pdf" download="バトサポ-ご紹介資料.pdf" className="bg-blue-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-blue-700 transition shadow-lg inline-flex items-center gap-2">
+          <div className="rise-in flex flex-col sm:flex-row sm:flex-wrap gap-4 justify-center" style={{ '--delay': '0.3s' } as React.CSSProperties}>
+            <a href="/documents/brochure.pdf" download="バトサポ-ご紹介資料.pdf" className="btn btn-primary bg-blue-600 text-white px-8 py-4 rounded-full text-lg font-semibold inline-flex items-center justify-center gap-2">
               <MdDownload className="text-2xl" />
               資料ダウンロード
             </a>
-            <a href="mailto:batosapo.info@gmail.com" className="bg-white text-gray-900 px-8 py-4 rounded-full text-lg font-semibold border-2 border-gray-300 hover:border-gray-400 transition inline-flex items-center gap-2">
+            <a href="mailto:batosapo.info@gmail.com" className="btn btn-light bg-white text-gray-900 px-8 py-4 rounded-full text-lg font-semibold border-2 border-gray-300 hover:border-gray-400 inline-flex items-center justify-center gap-2">
               <MdEmail className="text-2xl" />
               お問い合わせ
             </a>
-            <a href="/documents/admin-manual.pdf" download="バトサポ-基本操作マニュアル.pdf" className="bg-white text-gray-900 px-8 py-4 rounded-full text-lg font-semibold border-2 border-gray-300 hover:border-gray-400 transition inline-flex items-center gap-2">
+            <a href="/documents/admin-manual.pdf" download="バトサポ-基本操作マニュアル.pdf" className="btn btn-light bg-white text-gray-900 px-8 py-4 rounded-full text-lg font-semibold border-2 border-gray-300 hover:border-gray-400 inline-flex items-center justify-center gap-2">
               <MdMenuBook className="text-2xl" />
               操作マニュアル
             </a>
@@ -70,10 +77,12 @@ export default function Home() {
       </section>
 
       {/* 導入実績セクション */}
-      <section className="px-4 sm:px-6 lg:px-8 pt-4 pb-20">
+      <section className="relative z-10 px-4 sm:px-6 lg:px-8 pt-4 pb-20">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-10">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white">ご利用者様の声</h2>
+          <div className="reveal text-center mb-10">
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-wide">ご利用者様の声</h2>
+            {/* 見出しの下に置く、ライムの短い線。 */}
+            <span aria-hidden="true" className="mx-auto mt-4 block h-1 w-12 rounded-full" style={{ backgroundColor: '#B4EF03' }} />
           </div>
           {/* 1 店舗のときは中央寄せ、複数のときはグリッド表示に切り替わる。 */}
           <div
@@ -86,7 +95,7 @@ export default function Home() {
             {stores.map((store) => (
               <div
                 key={store.name}
-                className={`flex flex-col items-center text-center ${
+                className={`reveal glass-card flex flex-col items-center text-center rounded-3xl p-5 sm:p-8 ${
                   stores.length === 1 ? 'w-full max-w-2xl' : ''
                 }`}
               >
@@ -97,7 +106,7 @@ export default function Home() {
                     {store.photos.map((photo) => (
                       <div
                         key={photo.src}
-                        className="relative w-full overflow-hidden rounded-xl shadow-lg"
+                        className="photo-frame relative w-full overflow-hidden rounded-xl shadow-lg ring-1 ring-white/15"
                         style={{ aspectRatio: '4 / 3' }}
                       >
                         <Image
